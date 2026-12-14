@@ -44,6 +44,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0003-longest-substring-without-repeating-characters](https://github.com/KRISH2007-TECH/leetcode/tree/master/0003-longest-substring-without-repeating-characters) |
 | [0012-integer-to-roman](https://github.com/KRISH2007-TECH/leetcode/tree/master/0012-integer-to-roman) |
 | [0049-group-anagrams](https://github.com/KRISH2007-TECH/leetcode/tree/master/0049-group-anagrams) |
+| [0146-lru-cache](https://github.com/KRISH2007-TECH/leetcode/tree/master/0146-lru-cache) |
 | [0169-majority-element](https://github.com/KRISH2007-TECH/leetcode/tree/master/0169-majority-element) |
 | [0242-valid-anagram](https://github.com/KRISH2007-TECH/leetcode/tree/master/0242-valid-anagram) |
 | [0349-intersection-of-two-arrays](https://github.com/KRISH2007-TECH/leetcode/tree/master/0349-intersection-of-two-arrays) |
@@ -218,6 +219,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Design
 |  |
 | ------- |
+| [0146-lru-cache](https://github.com/KRISH2007-TECH/leetcode/tree/master/0146-lru-cache) |
 | [0155-min-stack](https://github.com/KRISH2007-TECH/leetcode/tree/master/0155-min-stack) |
 | [0295-find-median-from-data-stream](https://github.com/KRISH2007-TECH/leetcode/tree/master/0295-find-median-from-data-stream) |
 ## Data Stream
@@ -286,6 +288,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0025-reverse-nodes-in-k-group](https://github.com/KRISH2007-TECH/leetcode/tree/master/0025-reverse-nodes-in-k-group) |
+| [0146-lru-cache](https://github.com/KRISH2007-TECH/leetcode/tree/master/0146-lru-cache) |
 | [0147-insertion-sort-list](https://github.com/KRISH2007-TECH/leetcode/tree/master/0147-insertion-sort-list) |
 | [0148-sort-list](https://github.com/KRISH2007-TECH/leetcode/tree/master/0148-sort-list) |
 ## Simulation
@@ -320,4 +323,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0470-implement-rand10-using-rand7](https://github.com/KRISH2007-TECH/leetcode/tree/master/0470-implement-rand10-using-rand7) |
+## Doubly-Linked List
+|  |
+| ------- |
+| [0146-lru-cache](https://github.com/KRISH2007-TECH/leetcode/tree/master/0146-lru-cache) |
 <!---LeetCode Topics End-->
