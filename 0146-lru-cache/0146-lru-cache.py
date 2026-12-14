@@ -1,52 +1,67 @@
-class LRUCache:
-    class Node:
-        def __init__(self, key, val):
-            self.key = key
-            self.val = val
-            self.prev = None
-            self.next = None
 
-    def __init__(self, capacity: int):
-        self.cap = capacity
-        self.head = self.Node(-1, -1)
-        self.tail = self.Node(-1, -1)
+class Node:
+    def __init__(self, key, value):
+        self.key = key
+        self.value = value
+        self.prev = None
+        self.next = None
+
+
+class LRUCache:
+
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.map = {}
+
+        self.head = Node(-1, -1)
+        self.tail = Node(-1, -1)
+
         self.head.next = self.tail
         self.tail.prev = self.head
-        self.m = {}
 
-    def addNode(self, newnode):
-        temp = self.head.next
-        newnode.next = temp
-        newnode.prev = self.head
-        self.head.next = newnode
-        temp.prev = newnode
+    # Remove a node from its current position
+    def remove(self, node):
+        node.prev.next = node.next
+        node.next.prev = node.prev
 
-    def deleteNode(self, delnode):
-        prevv = delnode.prev
-        nextt = delnode.next
-        prevv.next = nextt
-        nextt.prev = prevv
+    # Insert a node immediately after head
+    def insert(self, node):
+        node.next = self.head.next
+        node.prev = self.head
 
-    def get(self, key: int) -> int:
-        if key in self.m:
-            resNode = self.m[key]
-            ans = resNode.val
-            del self.m[key]
-            self.deleteNode(resNode)
-            self.addNode(resNode)
-            self.m[key] = self.head.next
-            return ans
-        return -1
+        self.head.next.prev = node
+        self.head.next = node
 
-    def put(self, key: int, value: int) -> None:
-        if key in self.m:
-            curr = self.m[key]
-            del self.m[key]
-            self.deleteNode(curr)
+    def get(self, key):
 
-        if len(self.m) == self.cap:
-            del self.m[self.tail.prev.key]
-            self.deleteNode(self.tail.prev)
+        if key not in self.map:
+            return -1
 
-        self.addNode(self.Node(key, value))
-        self.m[key] = self.head.next
+        node = self.map[key]
+
+        self.remove(node)
+        self.insert(node)
+
+        return node.value
+
+    def put(self, key, value):
+
+        if key in self.map:
+            node = self.map[key]
+
+            self.remove(node)
+            node.value = value
+            self.insert(node)
+
+        else:
+
+            if len(self.map) == self.capacity:
+                lru = self.tail.prev
+
+                self.remove(lru)
+                del self.map[lru.key]
+
+            newnode = Node(key, value)
+
+            self.insert(newnode)
+            self.map[key] = newnode
